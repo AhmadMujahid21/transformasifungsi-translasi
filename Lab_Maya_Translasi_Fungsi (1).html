@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Lab Maya – Translasi Fungsi | Matematika Kelas XII</title>
+<style>
+/* ── VARIABLES ── */
+:root{
+  --bg:#f0f4ff; --surf:#fff; --surf2:#f7f9ff;
+  --bdr:#dde4f7; --bdr2:#b8c8f5;
+  --acc:#3b5fe0; --acc2:#6c8ef7; --acc3:#1e3ab8; --accl:#e8edff;
+  --teal:#0ea5a0; --purple:#7c3aed; --orange:#f97316;
+  --txt:#1a2340; --txt2:#475569; --txt3:#94a3b8;
+  --red:#dc2626; --green:#059669;
+  --H:54px;
+  --fn:'Segoe UI',Arial,sans-serif;
+  --fm:'Courier New',Courier,monospace;
+}
+@media(max-width:768px){:root{--H:48px;}}
+
+/* ── RESET ── */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;}
+body{font-family:var(--fn);background:var(--bg);color:var(--txt);display:flex;flex-direction:column;}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 70% 55% at 5% 0%,rgba(59,95,224,.06) 0%,transparent 65%),
+    radial-gradient(ellipse 50% 60% at 95% 100%,rgba(124,58,237,.05) 0%,transparent 60%);
+}
+
+/* ── SPLASH SCREEN ── */
+#splash{
+  position:fixed;inset:0;z-index:9999;
+  background:linear-gradient(135deg,#1e3ab8 0%,#3b5fe0 45%,#7c3aed 80%,#0ea5a0 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:0;
+}
+#splash .deco{
+  position:absolute;font-family:var(--fm);
+  color:rgba(255,255,255,0.055);font-size:clamp(12px,2vw,17px);
+  pointer-events:none;white-space:nowrap;
+}
+#splash .icon{
+  width:88px;height:88px;border-radius:22px;
+  background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:44px;margin-bottom:20px;
+}
+#splash .title{font-size:clamp(20px,4vw,30px);font-weight:800;color:#fff;margin-bottom:5px;text-align:center;}
+#splash .sub{font-family:var(--fm);font-size:clamp(10px,1.5vw,13px);color:rgba(255,255,255,.7);letter-spacing:.18em;text-transform:uppercase;margin-bottom:5px;text-align:center;}
+#splash .kls{font-size:13px;color:rgba(255,255,255,.5);margin-bottom:28px;text-align:center;}
+#splash .bar-wrap{width:clamp(220px,38vw,340px);height:7px;background:rgba(255,255,255,.2);border-radius:10px;overflow:hidden;margin-bottom:9px;}
+#splash .bar{height:100%;width:0;background:linear-gradient(90deg,#a5b4fc,#38bdf8,#34d399);border-radius:10px;}
+#splash .pct{font-family:var(--fm);font-size:16px;font-weight:700;color:#fff;margin-bottom:6px;}
+#splash .status{font-size:12px;color:rgba(255,255,255,.75);margin-bottom:28px;min-height:18px;text-align:center;}
+#btnMulai{
+  background:linear-gradient(135deg,#10b981,#059669);
+  color:#fff;border:none;border-radius:14px;
+  padding:14px 40px;font-size:clamp(14px,2vw,16px);font-weight:700;
+  cursor:pointer;font-family:var(--fn);
+  box-shadow:0 6px 24px rgba(16,185,129,.45);
+  display:none; /* ditampilkan via JS */
+}
+#btnMulai:hover{transform:translateY(-2px);}
+#btnMulai:active{transform:translateY(0);}
+
+/* ── HEADER ── */
+header{
+  position:relative;z-index:10;height:var(--H);flex-shrink:0;
+  background:linear-gradient(135deg,#1e3ab8,#3b5fe0,#5b7af0);
+  border-bottom:1px solid rgba(255,255,255,.15);
+  display:flex;align-items:center;padding:0 12px;gap:10px;
+  box-shadow:0 3px 14px rgba(30,58,184,.4);
+}
+.logo{display:flex;align-items:center;gap:9px;flex-shrink:0;}
+.logo-icon{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:19px;}
+.logo-text{font-size:clamp(12px,1.9vw,18px);font-weight:800;color:#fff;line-height:1.1;}
+.logo-sub{font-size:9px;color:rgba(255,255,255,.65);}
+nav{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none;justify-content:flex-end;}
+nav::-webkit-scrollbar{display:none;}
+.nb{
+  position:relative;background:none;border:none;
+  color:rgba(255,255,255,.72);cursor:pointer;
+  font-family:var(--fn);font-size:clamp(11px,1.2vw,13px);font-weight:700;
+  padding:0 10px;height:var(--H);white-space:nowrap;transition:color .18s;
+}
+.nb::after{content:'';position:absolute;bottom:0;left:7px;right:7px;height:3px;background:linear-gradient(90deg,#a5b4fc,#38bdf8);transform:scaleX(0);transition:transform .18s;border-radius:3px 3px 0 0;}
+.nb:hover{color:#fff;} .nb.active{color:#fff;} .nb.active::after{transform:scaleX(1);}
+#menuToggle{display:none;background:none;border:none;cursor:pointer;padding:8px;color:#fff;flex-shrink:0;margin-left:auto;}
+@media(max-width:620px){
+  .logo-sub{display:none;}
+  #menuToggle{display:flex;align-items:center;justify-content:center;}
+  nav{display:none;flex-direction:column;position:fixed;top:var(--H);left:0;right:0;z-index:9990;background:linear-gradient(180deg,#1e3ab8,#3b5fe0);box-shadow:0 8px 28px rgba(0,0,0,.35);gap:0;}
+  nav.open{display:flex;}
+  .nb{height:50px;width:100%;text-align:left;padding:0 18px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;}
+  .nb::after{display:none;} .nb.active{background:rgba(255,255,255,.1);}
+}
+
+/* ── APP / PAGES ── */
+#app{position:relative;z-index:1;flex:1;overflow:hidden;display:flex;flex-direction:column;}
+.page{display:none;flex:1;overflow:hidden;}
+.page.active{display:flex;flex-direction:column;animation:fu .2s ease;}
+@keyframes fu{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.scroll{flex:1;overflow-y:auto;padding:10px 12px 14px;-webkit-overflow-scrolling:touch;}
+.scroll::-webkit-scrollbar{width:4px;}
+.scroll::-webkit-scrollbar-thumb{background:var(--bdr2);border-radius:2px;}
+
+/* ── CARDS ── */
+.card{background:var(--surf);border:1px solid var(--bdr);border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 2px 8px rgba(59,95,224,.06);}
+.card:hover{border-color:var(--bdr2);}
+.ch{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.ci{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.ci.b{background:rgba(59,95,224,.12);} .ci.t{background:rgba(14,165,160,.12);} .ci.p{background:rgba(124,58,237,.12);} .ci.o{background:rgba(249,115,22,.10);} .ci.g{background:rgba(5,150,105,.10);} .ci.r{background:rgba(220,38,38,.10);}
+.ct{font-size:clamp(12px,1.4vw,14px);font-weight:700;color:var(--acc3);}
+.card p{font-size:clamp(11px,1.2vw,13px);line-height:1.7;color:var(--txt2);margin-bottom:5px;}
+.card p:last-child{margin-bottom:0;}
+.card h4{font-size:11px;font-weight:800;color:var(--acc);letter-spacing:.08em;text-transform:uppercase;margin:8px 0 4px;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+@media(max-width:520px){.two-col{grid-template-columns:1fr;}}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;}
+@media(max-width:560px){.three-col{grid-template-columns:1fr;}}
+.olist{list-style:none;}
+.olist li{display:flex;align-items:flex-start;gap:8px;font-size:clamp(11px,1.2vw,13px);color:var(--txt2);line-height:1.65;padding:5px 0;border-bottom:1px solid var(--bdr);}
+.olist li:last-child{border-bottom:none;}
+.olist li::before{content:'›';color:var(--acc);font-weight:900;font-size:16px;margin-top:-1px;}
+
+/* ── STEP ── */
+.step{display:flex;gap:10px;align-items:flex-start;background:var(--surf2);border:1px solid var(--bdr);border-radius:9px;padding:8px 11px;transition:border-color .15s;}
+.step:hover{border-color:var(--acc2);background:#eff3ff;}
+.snum{min-width:20px;height:20px;border-radius:50%;background:rgba(59,95,224,.12);border:1px solid rgba(59,95,224,.3);display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:9px;color:var(--acc);flex-shrink:0;margin-top:1px;font-weight:700;}
+.step p{font-size:clamp(11px,1.2vw,13px);color:var(--txt2);line-height:1.65;margin:0;}
+
+/* ── FORMULA ── */
+.mbox{background:linear-gradient(135deg,#eff3ff,#f0f9ff);border:1.5px solid var(--bdr2);border-radius:10px;padding:10px 13px;font-family:var(--fm);font-size:clamp(12px,1.5vw,15px);font-weight:600;color:var(--acc3);text-align:center;margin:8px 0;}
+.mbox span{color:var(--teal);}
+.fcrd{background:linear-gradient(135deg,#1e3ab8,#3b5fe0);border-radius:12px;padding:12px 15px;color:#fff;text-align:center;}
+.fcrd .lb{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:6px;}
+.fcrd .fm{font-family:var(--fm);font-size:clamp(12px,1.6vw,16px);font-weight:600;line-height:1.6;}
+.fcrd .fm em{color:#a5b4fc;font-style:normal;}
+
+/* ── CONTROLS ── */
+.cpanel{background:var(--surf);border:1px solid var(--bdr);border-radius:12px;padding:11px;display:flex;flex-direction:column;gap:9px;overflow-y:auto;box-shadow:0 2px 10px rgba(59,95,224,.08);-webkit-overflow-scrolling:touch;}
+.cpanel h3{font-size:12px;font-weight:700;color:var(--acc3);}
+.cg label{display:block;font-size:9px;font-weight:800;color:var(--txt3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;}
+.rrow{display:flex;align-items:center;gap:7px;}
+.rrow input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:5px;background:var(--bdr);border-radius:5px;outline:none;cursor:pointer;}
+.rrow input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:17px;height:17px;border-radius:50%;background:var(--acc);border:2.5px solid #fff;box-shadow:0 1px 5px rgba(59,95,224,.4);cursor:pointer;}
+.rval{font-family:var(--fm);font-size:12px;font-weight:700;color:var(--acc);min-width:32px;text-align:right;}
+select{width:100%;background:#fff;border:1px solid var(--bdr);border-radius:7px;color:var(--txt);padding:7px 24px 7px 9px;font-family:var(--fn);font-size:12px;font-weight:600;outline:none;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath fill='%233b5fe0' d='M5 7L0 2h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;}
+select:focus{border-color:var(--acc);box-shadow:0 0 0 2px rgba(59,95,224,.12);outline:none;}
+.btn{width:100%;border:none;border-radius:8px;padding:9px;font-family:var(--fn);font-size:12px;font-weight:800;cursor:pointer;transition:all .17s;-webkit-appearance:none;}
+.btn-p{background:linear-gradient(135deg,#1e3ab8,#3b5fe0);color:#fff;box-shadow:0 3px 10px rgba(59,95,224,.35);}
+.btn-p:hover{transform:translateY(-1px);}
+.btn-t{background:linear-gradient(135deg,#0ea5a0,#14c8c2);color:#fff;box-shadow:0 2px 8px rgba(14,165,160,.3);}
+.btn-t:hover{transform:translateY(-1px);}
+.btn-r{background:var(--surf2);border:1px solid var(--bdr);color:var(--txt2);}
+.btn-r:hover{border-color:var(--acc);color:var(--acc);}
+
+/* ── HUD ── */
+.hrow{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;}
+.hbox{flex:1;min-width:55px;background:var(--surf2);border:1px solid var(--bdr);border-radius:8px;padding:5px 7px;text-align:center;}
+.hval{font-family:var(--fm);font-size:clamp(12px,1.7vw,16px);font-weight:700;color:var(--acc);display:block;line-height:1.2;}
+.hlbl{font-size:8.5px;color:var(--txt3);text-transform:uppercase;letter-spacing:.06em;}
+
+/* ── TABLE ── */
+.wst{width:100%;border-collapse:collapse;font-size:11px;}
+.wst th{background:var(--accl);color:var(--acc3);padding:6px 8px;text-align:left;border:1px solid var(--bdr2);font-size:9px;text-transform:uppercase;letter-spacing:.04em;font-weight:800;}
+.wst td{padding:5px 8px;border:1px solid var(--bdr);color:var(--txt2);}
+.wst tr:nth-child(even) td{background:#f7f9ff;}
+
+/* ── DISKUSI ── */
+.da{width:100%;border:1px solid var(--bdr);border-radius:8px;padding:8px 11px;font-family:var(--fn);font-size:12px;color:var(--txt);background:var(--surf2);resize:vertical;outline:none;transition:border-color .15s;line-height:1.65;margin-top:5px;-webkit-appearance:none;}
+.da:focus{border-color:var(--acc);box-shadow:0 0 0 2px rgba(59,95,224,.1);}
+
+/* ── KUIS ── */
+.qopt{display:block;width:100%;text-align:left;background:var(--surf2);border:1.5px solid var(--bdr);border-radius:8px;padding:8px 12px;margin-bottom:5px;font-family:var(--fn);font-size:12px;font-weight:600;color:var(--txt2);cursor:pointer;transition:all .17s;-webkit-appearance:none;}
+.qopt:hover{border-color:var(--acc2);background:#eff3ff;color:var(--acc);}
+.qopt.ok{background:#d1fae5;border-color:#059669;color:#065f46;pointer-events:none;}
+.qopt.err{background:#fee2e2;border-color:#dc2626;color:#991b1b;pointer-events:none;}
+.qopt.dim{opacity:.55;pointer-events:none;}
+.qfb{border-radius:8px;padding:8px 11px;margin-top:6px;font-size:12px;font-weight:700;line-height:1.6;display:none;}
+.qfb.ok{background:#d1fae5;color:#065f46;border:1px solid #059669;}
+.qfb.err{background:#fee2e2;color:#991b1b;border:1px solid #dc2626;}
+
+/* ── PERSIAPAN CHECKLIST ── */
+.prep-item{cursor:pointer;transition:background .2s;}
+.prep-item.checked{background:#d1fae5!important;border-color:#059669!important;}
+.prep-item.checked .snum{background:#059669!important;color:#fff!important;border-color:#059669!important;}
+</style>
+</head>
+<body>
+
+<!-- ════ SPLASH SCREEN ════ -->
+<div id="splash">
+  <div class="deco" style="top:8%;left:3%;">f(x) = x²  →  f(x−h) = (x−h)²</div>
+  <div class="deco" style="top:16%;right:4%;">T(a,b): f(x) → f(x−a)+b</div>
+  <div class="deco" style="bottom:20%;left:2%;">y = sin(x) ⟹ y = sin(x−π)+2</div>
+  <div class="deco" style="bottom:12%;right:3%;">g(x) = |x+3| − 1</div>
+  <div class="deco" style="top:38%;left:1%;">∫ f(x)dx · Δx → 0</div>
+  <div class="deco" style="top:62%;right:2%;">lim[f(x+h)−f(x)]/h</div>
+  <div class="icon">📐</div>
+  <div class="title">Lab Maya Matematika</div>
+  <div class="sub">Transformasi Fungsi · Translasi</div>
+  <div class="kls">Fase F · Kelas XII SMA · Kurikulum Merdeka</div>
+  <div class="bar-wrap"><div class="bar" id="sBar"></div></div>
+  <div class="pct" id="sPct">0%</div>
+  <div class="status" id="sSt">Menyiapkan bidang koordinat…</div>
+  <button id="btnMulai">🚀 Mulai Lab Maya</button>
+</div>
+
+<!-- ════ HEADER ════ -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">📐</div>
+    <div>
+      <div class="logo-text">Lab Maya Matematika</div>
+      <div class="logo-sub">Translasi Fungsi · Kelas XII SMA · Fase F</div>
+    </div>
+  </div>
+  <button id="menuToggle" aria-label="Menu">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+  <nav id="mainNav">
+    <button class="nb active" data-page="tujuan">🎯 Tujuan</button>
+    <button class="nb" data-page="teori">📚 Teori</button>
+    <button class="nb" data-page="persiapan">🔧 Persiapan</button>
+    <button class="nb" data-page="prosedur">📋 Prosedur</button>
+    <button class="nb" data-page="simulasi">🔬 Simulasi</button>
+    <button class="nb" data-page="kuis">🧠 Kuis</button>
+    <button class="nb" data-page="diskusi">💬 Diskusi</button>
+  </nav>
+</header>
+
+<div id="app">
+
+<!-- ══ TUJUAN ══ -->
+<div id="page-tujuan" class="page active">
+  <div class="scroll">
+    <div style="background:linear-gradient(135deg,#1e3ab8,#3b5fe0,#7c3aed);border-radius:14px;padding:18px 20px;margin-bottom:10px;position:relative;overflow:hidden;">
+      <div style="position:absolute;right:-10px;top:-10px;font-size:80px;opacity:.08;pointer-events:none;">📐</div>
+      <div style="position:absolute;left:210px;bottom:-15px;font-size:60px;opacity:.06;pointer-events:none;">∫</div>
+      <div style="font-size:clamp(10px,1.5vw,12px);font-weight:700;color:rgba(255,255,255,.65);letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px;">Laboratorium Virtual</div>
+      <div style="font-size:clamp(18px,3vw,26px);font-weight:800;color:#fff;margin-bottom:5px;">Translasi Fungsi</div>
+      <div style="font-size:clamp(11px,1.4vw,13px);color:rgba(255,255,255,.78);line-height:1.6;">Pelajari bagaimana fungsi digeser secara <strong style="color:#a5b4fc;">horizontal</strong> dan <strong style="color:#6ee7b7;">vertikal</strong> melalui operasi translasi — eksplorasi visual interaktif!</div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+        <span style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:3px 10px;font-size:11px;font-weight:700;color:#fff;">📚 Fase F</span>
+        <span style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:3px 10px;font-size:11px;font-weight:700;color:#fff;">🎓 Kelas XII SMA</span>
+        <span style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:3px 10px;font-size:11px;font-weight:700;color:#fff;">⏱️ ±60 menit</span>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <div class="ch"><div class="ci b">🎯</div><div class="ct">Tujuan Pembelajaran</div></div>
+        <ul class="olist">
+          <li>Memahami konsep translasi fungsi sebagai pergeseran grafik</li>
+          <li>Menentukan hasil translasi horizontal (sumbu-x)</li>
+          <li>Menentukan hasil translasi vertikal (sumbu-y)</li>
+          <li>Menerapkan translasi gabungan T(a, b) pada berbagai fungsi</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ci t">🔬</div><div class="ct">Tujuan Praktikum</div></div>
+        <ul class="olist">
+          <li>Mengamati perubahan posisi grafik akibat translasi</li>
+          <li>Memverifikasi rumus translasi melalui eksplorasi visual</li>
+          <li>Membandingkan grafik fungsi asal dan hasil translasi</li>
+          <li>Menganalisis pola translasi pada berbagai jenis fungsi</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ci p">🏆</div><div class="ct">Kompetensi yang Dicapai</div></div>
+      <div class="three-col">
+        <div style="background:linear-gradient(135deg,#eff3ff,#e0e7ff);border-radius:9px;padding:10px;text-align:center;"><div style="font-size:24px;margin-bottom:5px;">🧮</div><div style="font-size:11px;font-weight:700;color:var(--acc3);margin-bottom:3px;">Pengetahuan</div><div style="font-size:11px;color:var(--txt2);">Mendefinisikan dan menerapkan konsep translasi</div></div>
+        <div style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-radius:9px;padding:10px;text-align:center;"><div style="font-size:24px;margin-bottom:5px;">📊</div><div style="font-size:11px;font-weight:700;color:#065f46;margin-bottom:3px;">Keterampilan</div><div style="font-size:11px;color:var(--txt2);">Menggambar dan menganalisis grafik hasil translasi</div></div>
+        <div style="background:linear-gradient(135deg,#fdf4ff,#f3e8ff);border-radius:9px;padding:10px;text-align:center;"><div style="font-size:24px;margin-bottom:5px;">💡</div><div style="font-size:11px;font-weight:700;color:#5b21b6;margin-bottom:3px;">Sikap</div><div style="font-size:11px;color:var(--txt2);">Kritis dan kreatif dalam eksplorasi matematis</div></div>
+      </div>
+    </div>
+    <div class="card" style="border-color:rgba(14,165,160,.3);background:linear-gradient(135deg,#f0fdfa,#fff);">
+      <div class="ch"><div class="ci t">📝</div><div class="ct">Petunjuk Penggunaan</div></div>
+      <ul class="olist">
+        <li>Ikuti tab secara berurutan: <strong>Tujuan → Teori → Persiapan → Prosedur → Simulasi → Kuis → Diskusi</strong></li>
+        <li>Di tab <strong>Simulasi</strong>, atur nilai <strong>a</strong> (geser horizontal) dan <strong>b</strong> (geser vertikal) dengan slider</li>
+        <li>Amati perubahan grafik secara langsung saat menggeser slider</li>
+        <li>Klik <strong>Catat Pengamatan</strong> untuk menyimpan hasil ke lembar kerja, lalu unduh PDF</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TEORI ══ -->
+<div id="page-teori" class="page">
+  <div class="scroll">
+    <div class="card">
+      <div class="ch"><div class="ci b">📖</div><div class="ct">Konsep Dasar Translasi Fungsi</div></div>
+      <p><strong style="color:var(--acc3);">Translasi (pergeseran)</strong> adalah transformasi yang memindahkan setiap titik grafik fungsi sejauh nilai tertentu <em>tanpa mengubah bentuk grafik</em>. Grafik hanya "digeser" ke kiri, kanan, atas, atau bawah.</p>
+      <div class="fcrd" style="margin-top:10px;">
+        <div class="lb">Rumus Umum Translasi T(a, b)</div>
+        <div class="fm">f(x) &nbsp;⟹&nbsp; <em>g(x) = f(x − a) + b</em></div>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <div class="ch"><div class="ci b">↔️</div><div class="ct">Translasi Horizontal</div></div>
+        <p>Grafik digeser sepanjang <strong style="color:var(--acc);">sumbu-x</strong>. Operasi dilakukan di <em>dalam</em> fungsi (pada variabel x).</p>
+        <div class="mbox">y = f(x) &nbsp;→&nbsp; <span>y = f(x − a)</span></div>
+        <ul class="olist" style="margin-top:6px;">
+          <li><strong>a &gt; 0</strong> → grafik bergeser <strong style="color:var(--acc);">ke kanan</strong> sejauh a</li>
+          <li><strong>a &lt; 0</strong> → grafik bergeser <strong style="color:var(--teal);">ke kiri</strong> sejauh |a|</li>
+        </ul>
+        <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:7px;padding:7px 9px;margin-top:8px;">
+          <div style="font-size:9px;font-weight:800;color:#d97706;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px;">⚠️ Ingat!</div>
+          <div style="font-size:11px;color:#92400e;">f(x−2) → geser <strong>kanan</strong> 2, bukan kiri!</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ci t">↕️</div><div class="ct">Translasi Vertikal</div></div>
+        <p>Grafik digeser sepanjang <strong style="color:var(--teal);">sumbu-y</strong>. Operasi dilakukan di <em>luar</em> fungsi (ditambah/dikurangi).</p>
+        <div class="mbox">y = f(x) &nbsp;→&nbsp; <span>y = f(x) + b</span></div>
+        <ul class="olist" style="margin-top:6px;">
+          <li><strong>b &gt; 0</strong> → grafik bergeser <strong style="color:var(--teal);">ke atas</strong> sejauh b</li>
+          <li><strong>b &lt; 0</strong> → grafik bergeser <strong style="color:var(--orange);">ke bawah</strong> sejauh |b|</li>
+        </ul>
+        <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:7px;padding:7px 9px;margin-top:8px;">
+          <div style="font-size:9px;font-weight:800;color:#059669;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px;">💡 Tip</div>
+          <div style="font-size:11px;color:#065f46;">+b → naik b satuan, −b → turun b satuan</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ci p">🔀</div><div class="ct">Translasi Gabungan T(a, b) — Contoh Soal</div></div>
+      <div class="two-col">
+        <div>
+          <p>Translasi gabungan menggabungkan pergeseran horizontal <em>dan</em> vertikal sekaligus. Titik (x₀, y₀) berpindah ke <strong style="color:var(--acc);">(x₀ + a, y₀ + b)</strong>.</p>
+          <div class="fcrd" style="margin-top:8px;">
+            <div class="lb">Translasi Gabungan</div>
+            <div class="fm">y = f(x) ⟹ <em>y = f(x−a) + b</em></div>
+          </div>
+        </div>
+        <div>
+          <h4>Contoh</h4>
+          <p>Diketahui f(x) = x². Tentukan persamaan grafik hasil translasi T(3, −2).</p>
+          <div class="mbox" style="text-align:left;font-size:clamp(11px,1.3vw,13px);">
+            g(x) = f(x−3) + (−2)<br>
+            g(x) = (x−3)² − 2<br>
+            <span>= x² − 6x + 9 − 2</span><br>
+            <span>= x² − 6x + 7</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ci o">📊</div><div class="ct">Tabel Ringkasan Translasi</div></div>
+      <div style="overflow-x:auto;">
+        <table class="wst">
+          <thead><tr><th>Translasi</th><th>Rumus</th><th>Arah Pergeseran</th><th>Contoh</th></tr></thead>
+          <tbody>
+            <tr><td>Horizontal kanan</td><td style="font-family:var(--fm)">f(x−a), a&gt;0</td><td>→ Kanan sejauh a</td><td style="font-family:var(--fm)">f(x−3)</td></tr>
+            <tr><td>Horizontal kiri</td><td style="font-family:var(--fm)">f(x−a), a&lt;0</td><td>← Kiri sejauh |a|</td><td style="font-family:var(--fm)">f(x+2)</td></tr>
+            <tr><td>Vertikal atas</td><td style="font-family:var(--fm)">f(x)+b, b&gt;0</td><td>↑ Atas sejauh b</td><td style="font-family:var(--fm)">f(x)+4</td></tr>
+            <tr><td>Vertikal bawah</td><td style="font-family:var(--fm)">f(x)+b, b&lt;0</td><td>↓ Bawah sejauh |b|</td><td style="font-family:var(--fm)">f(x)−1</td></tr>
+            <tr><td>Gabungan T(a,b)</td><td style="font-family:var(--fm)">f(x−a)+b</td><td>Diagonal</td><td style="font-family:var(--fm)">f(x−2)+3</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PERSIAPAN ══ -->
+<div id="page-persiapan" class="page">
+  <div class="scroll">
+    <div class="two-col" style="margin-bottom:8px;">
+      <div class="card">
+        <div class="ch"><div class="ci b">🧰</div><div class="ct">Checklist Kesiapan</div></div>
+        <p style="font-size:11px;color:var(--txt3);margin-bottom:9px;">Centang setiap poin yang sudah kamu kuasai sebelum praktikum:</p>
+        <div style="display:flex;flex-direction:column;gap:5px;" id="prepList">
+          <div class="step prep-item" onclick="togglePrep(this)"><div class="snum">✓</div><p>Memahami konsep <strong>fungsi dan grafik fungsi</strong> pada koordinat Kartesius</p></div>
+          <div class="step prep-item" onclick="togglePrep(this)"><div class="snum">✓</div><p>Mengenal <strong>fungsi dasar</strong>: kuadrat, sinus, nilai mutlak, akar kuadrat</p></div>
+          <div class="step prep-item" onclick="togglePrep(this)"><div class="snum">✓</div><p>Memahami <strong>sumbu-x (horizontal)</strong> dan <strong>sumbu-y (vertikal)</strong></p></div>
+          <div class="step prep-item" onclick="togglePrep(this)"><div class="snum">✓</div><p>Dapat membaca dan memplot koordinat pada grafik</p></div>
+          <div class="step prep-item" onclick="togglePrep(this)"><div class="snum">✓</div><p>Memahami notasi <strong style="font-family:var(--fm)">f(x)</strong> dan cara substitusi nilai x</p></div>
+        </div>
+        <div id="prepProg" style="margin-top:10px;background:var(--surf2);border:1px solid var(--bdr);border-radius:8px;padding:8px 10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+            <span style="font-size:10px;font-weight:700;color:var(--txt3);text-transform:uppercase;letter-spacing:.06em;">Kesiapan</span>
+            <span id="prepCnt" style="font-family:var(--fm);font-size:12px;font-weight:700;color:var(--acc);">0 / 5</span>
+          </div>
+          <div style="height:6px;background:var(--bdr);border-radius:6px;overflow:hidden;"><div id="prepBar" style="height:100%;width:0;background:linear-gradient(90deg,#3b5fe0,#0ea5a0);border-radius:6px;transition:width .4s;"></div></div>
+        </div>
+      </div>
+      <div class="card" style="background:linear-gradient(135deg,#f7f9ff,#fff);border-color:var(--bdr2);">
+        <div class="ch"><div class="ci t">💻</div><div class="ct">Alat & Perlengkapan Virtual</div></div>
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <div class="step"><div style="font-size:18px;">📉</div><p><strong>Bidang Koordinat Interaktif</strong><br><span style="font-size:10px;color:var(--txt3);">Grafik fungsi asal dan hasil translasi tampil bersamaan</span></p></div>
+          <div class="step"><div style="font-size:18px;">🎚️</div><p><strong>Slider Nilai a dan b</strong><br><span style="font-size:10px;color:var(--txt3);">Atur translasi horizontal (a) dan vertikal (b) secara dinamis</span></p></div>
+          <div class="step"><div style="font-size:18px;">🔢</div><p><strong>Pemilih Jenis Fungsi</strong><br><span style="font-size:10px;color:var(--txt3);">7 jenis fungsi berbeda tersedia untuk dieksplorasi</span></p></div>
+          <div class="step"><div style="font-size:18px;">📊</div><p><strong>Lembar Kerja + Unduh PDF</strong><br><span style="font-size:10px;color:var(--txt3);">Catat dan simpan hasil pengamatan</span></p></div>
+          <div class="step"><div style="font-size:18px;">🧠</div><p><strong>Kuis Interaktif</strong><br><span style="font-size:10px;color:var(--txt3);">8 soal pilihan ganda dengan umpan balik langsung</span></p></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ci p">📋</div><div class="ct">Lembar Kerja Siswa (LKS) — Isi Setelah Simulasi</div></div>
+      <div style="overflow-x:auto;">
+        <table class="wst" style="min-width:460px;">
+          <thead><tr><th>No</th><th>Fungsi Asal f(x)</th><th>Translasi T(a,b)</th><th>Fungsi Hasil g(x)</th><th>Arah Pergeseran</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td style="font-family:var(--fm)">x²</td><td>T(3, 0)</td><td>…</td><td>…</td></tr>
+            <tr><td>2</td><td style="font-family:var(--fm)">x²</td><td>T(0, −2)</td><td>…</td><td>…</td></tr>
+            <tr><td>3</td><td style="font-family:var(--fm)">sin(x)</td><td>T(π, 1)</td><td>…</td><td>…</td></tr>
+            <tr><td>4</td><td style="font-family:var(--fm)">|x|</td><td>T(−2, 3)</td><td>…</td><td>…</td></tr>
+            <tr><td>5</td><td style="font-family:var(--fm)">√x</td><td>T(1, −1)</td><td>…</td><td>…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PROSEDUR ══ -->
+<div id="page-prosedur" class="page">
+  <div style="flex:1;overflow:hidden;padding:8px 12px;display:flex;flex-direction:column;gap:7px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;flex:1;min-height:0;overflow:hidden;">
+      <div style="display:flex;flex-direction:column;gap:6px;overflow-y:auto;-webkit-overflow-scrolling:touch;">
+        <div class="card" style="margin-bottom:0;flex-shrink:0;">
+          <div class="ch" style="margin-bottom:5px;"><div class="ci b">↔️</div><div class="ct">Percobaan 1 — Translasi Horizontal</div></div>
+          <div id="ps1" style="display:flex;flex-direction:column;gap:4px;"></div>
+        </div>
+        <div class="card" style="margin-bottom:0;flex-shrink:0;">
+          <div class="ch" style="margin-bottom:5px;"><div class="ci t">↕️</div><div class="ct">Percobaan 2 — Translasi Vertikal</div></div>
+          <div id="ps2" style="display:flex;flex-direction:column;gap:4px;"></div>
+        </div>
+        <div class="card" style="margin-bottom:0;flex-shrink:0;">
+          <div class="ch" style="margin-bottom:5px;"><div class="ci p">🔀</div><div class="ct">Percobaan 3 — Translasi Gabungan T(a,b)</div></div>
+          <div id="ps3" style="display:flex;flex-direction:column;gap:4px;"></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;overflow-y:auto;-webkit-overflow-scrolling:touch;">
+        <div class="card" style="margin-bottom:0;flex-shrink:0;">
+          <div class="ch" style="margin-bottom:5px;"><div class="ci b">📋</div><div class="ct">Langkah Menggunakan Simulasi</div></div>
+          <div id="ps4" style="display:flex;flex-direction:column;gap:4px;"></div>
+        </div>
+        <div class="card" style="margin-bottom:0;border-color:rgba(220,38,38,.25);flex-shrink:0;">
+          <div class="ch" style="margin-bottom:5px;"><div class="ci r">⚠️</div><div class="ct" style="color:var(--red)">Hal Penting!</div></div>
+          <ul class="olist" style="font-size:11px;">
+            <li>Ubah <strong>satu variabel saja</strong> di setiap percobaan</li>
+            <li>Percobaan 1: pastikan <strong>b = 0</strong></li>
+            <li>Percobaan 2: pastikan <strong>a = 0</strong></li>
+            <li>Amati dengan teliti posisi titik-titik khusus grafik</li>
+            <li>Catat hasil di lembar kerja setelah setiap percobaan</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SIMULASI ══ -->
+<div id="page-simulasi" class="page">
+  <div style="flex:1;overflow:hidden;padding:8px 10px;display:flex;gap:8px;">
+    <!-- Panel Kiri -->
+    <div class="cpanel" style="width:190px;flex-shrink:0;">
+      <h3>⚙️ Panel Kontrol</h3>
+      <div class="cg">
+        <label>Jenis Fungsi</label>
+        <select id="selF">
+          <option value="lin">📏 f(x) = x (Linear)</option>
+          <option value="quad">📈 f(x) = x²</option>
+          <option value="sin">〰️ f(x) = sin(x)</option>
+          <option value="abs">🔺 f(x) = |x|</option>
+          <option value="sqrt">📐 f(x) = √x</option>
+          <option value="inv">🌀 f(x) = 1/x</option>
+          <option value="cos">〜 f(x) = cos(x)</option>
+        </select>
+      </div>
+      <div class="cg">
+        <label>Translasi Horizontal (a)</label>
+        <div class="rrow">
+          <input type="range" id="sA" min="-5" max="5" step="0.5" value="0">
+          <span class="rval" id="vA">0</span>
+        </div>
+        <div style="font-size:9px;color:var(--txt3);margin-top:2px;">← kiri &nbsp;|&nbsp; kanan →</div>
+      </div>
+      <div class="cg">
+        <label>Translasi Vertikal (b)</label>
+        <div class="rrow">
+          <input type="range" id="sB" min="-5" max="5" step="0.5" value="0">
+          <span class="rval" id="vB">0</span>
+        </div>
+        <div style="font-size:9px;color:var(--txt3);margin-top:2px;">↓ bawah &nbsp;|&nbsp; atas ↑</div>
+      </div>
+      <button class="btn btn-t" onclick="addRow()">➕ Catat Pengamatan</button>
+      <button class="btn btn-r" onclick="resetSlider()">↺ Reset Slider</button>
+      <div style="background:linear-gradient(135deg,#1e3ab8,#3b5fe0);border-radius:9px;padding:9px 11px;">
+        <div style="font-size:8.5px;font-weight:800;color:rgba(255,255,255,.65);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;">Rumus Aktif</div>
+        <div id="fDisp" style="font-family:var(--fm);font-size:11px;color:#a5b4fc;line-height:1.7;"></div>
+      </div>
+      <div style="background:var(--accl);border:1px solid var(--bdr2);border-radius:8px;padding:8px 10px;">
+        <div style="font-size:8.5px;font-weight:800;color:var(--acc);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px;">💡 Analisis</div>
+        <div id="tipTxt" style="font-size:10px;color:var(--acc3);line-height:1.55;">Geser slider untuk melihat translasi secara real-time.</div>
+      </div>
+    </div>
+    <!-- Area Kanan -->
+    <div style="flex:1;display:flex;flex-direction:column;gap:7px;overflow:hidden;min-width:0;">
+      <div class="hrow" style="flex-shrink:0;">
+        <div class="hbox"><span class="hval" id="hA">0</span><span class="hlbl">→ Nilai a</span></div>
+        <div class="hbox"><span class="hval" id="hB">0</span><span class="hlbl">↑ Nilai b</span></div>
+        <div class="hbox" style="flex:2;"><span class="hval" style="font-size:clamp(10px,1.3vw,12px);" id="hFormula">g(x) = f(x)</span><span class="hlbl">Fungsi Hasil</span></div>
+        <div class="hbox"><span class="hval" style="font-size:11px;" id="hFn">x</span><span class="hlbl">Fungsi Dasar</span></div>
+      </div>
+      <div class="card" style="flex:1;margin-bottom:0;padding:0;overflow:hidden;min-height:0;border-radius:12px;">
+        <canvas id="cv" style="width:100%;height:100%;display:block;"></canvas>
+      </div>
+      <div class="card" style="flex-shrink:0;overflow-x:auto;margin-bottom:0;max-height:130px;padding:7px 10px;">
+        <div class="ch" style="margin-bottom:4px;">
+          <div class="ci b">📊</div>
+          <div class="ct">Lembar Kerja Pengamatan</div>
+          <button onclick="dlPDF()" style="margin-left:auto;background:linear-gradient(135deg,#1e3ab8,#3b5fe0);color:#fff;border:none;border-radius:7px;padding:4px 11px;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap;">⬇ Unduh PDF</button>
+        </div>
+        <table class="wst">
+          <thead><tr><th>#</th><th>Fungsi Asal</th><th>a</th><th>b</th><th>Fungsi Hasil</th><th>Arah Geser</th></tr></thead>
+          <tbody id="wsBody"><tr><td colspan="6" style="text-align:center;color:var(--txt3);padding:10px;">Klik "Catat Pengamatan" setelah mengatur slider.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ KUIS ══ -->
+<div id="page-kuis" class="page">
+  <div class="scroll">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+      <div>
+        <div style="font-family:var(--fm);font-size:clamp(9px,1vw,11px);letter-spacing:.12em;color:var(--acc);text-transform:uppercase;">Uji Pemahaman</div>
+        <div style="font-size:clamp(15px,2.2vw,20px);font-weight:800;color:var(--acc3);">Kuis <span style="color:var(--acc2)">Translasi Fungsi</span></div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <div class="hbox" style="min-width:60px;"><span class="hval" id="qScore">0</span><span class="hlbl">Skor</span></div>
+        <button onclick="resetKuis()" style="background:var(--surf2);border:1px solid var(--bdr);border-radius:7px;padding:6px 12px;font-size:11px;font-weight:700;color:var(--txt2);cursor:pointer;">↺ Ulang</button>
+      </div>
+    </div>
+    <div id="quizBox" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"></div>
+  </div>
+</div>
+
+<!-- ══ DISKUSI ══ -->
+<div id="page-diskusi" class="page">
+  <div style="flex:1;overflow:hidden;padding:8px 12px;display:flex;flex-direction:column;gap:6px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
+      <div>
+        <div style="font-family:var(--fm);font-size:clamp(9px,1vw,11px);letter-spacing:.12em;color:var(--acc);text-transform:uppercase;">Analisis & Refleksi</div>
+        <div style="font-size:clamp(14px,2vw,19px);font-weight:800;color:var(--acc3);">Diskusi <span style="color:var(--acc2)">Hasil Praktikum</span></div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button onclick="clearDQ()" style="background:var(--surf2);border:1px solid var(--bdr);border-radius:7px;padding:5px 11px;font-size:11px;font-weight:700;color:var(--txt2);cursor:pointer;">↺ Hapus</button>
+        <button onclick="dlDiskusi()" style="background:linear-gradient(135deg,#1e3ab8,#3b5fe0);color:#fff;border:none;border-radius:7px;padding:5px 13px;font-size:11px;font-weight:700;cursor:pointer;">⬇ Unduh PDF</button>
+      </div>
+    </div>
+    <div style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:6px;padding-right:2px;">
+      <div style="font-size:9.5px;letter-spacing:.1em;color:var(--acc);text-transform:uppercase;font-weight:800;">A. Pertanyaan Analisis</div>
+      <div class="two-col" id="dqArea"></div>
+      <div style="font-size:9.5px;letter-spacing:.1em;color:var(--acc);text-transform:uppercase;font-weight:800;">B. Kesimpulan</div>
+      <div class="card" style="margin-bottom:0;">
+        <div class="ch" style="margin-bottom:3px;"><div class="ci t">✍️</div><div class="ct">Tuliskan Kesimpulan Praktikum</div></div>
+        <textarea class="da" placeholder="Berdasarkan praktikum yang telah dilakukan, dapat disimpulkan bahwa translasi fungsi f(x) sebesar T(a, b)…" oninput="saveDQ(7,this.value)" style="resize:vertical;min-height:65px;"></textarea>
+      </div>
+      <div style="font-size:9.5px;letter-spacing:.1em;color:var(--acc);text-transform:uppercase;font-weight:800;">C. Refleksi Diri</div>
+      <div class="card" style="margin-bottom:0;">
+        <div class="ch" style="margin-bottom:3px;"><div class="ci g">🌱</div><div class="ct">Apa yang Kamu Pelajari Hari Ini?</div></div>
+        <textarea class="da" placeholder="Setelah mengikuti lab maya ini, saya mempelajari bahwa…" oninput="saveDQ(8,this.value)" style="resize:vertical;min-height:58px;"></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- #app -->
+
+<!-- ════════════════════════════════════
+     JAVASCRIPT — semua dalam satu blok
+     di bawah body, TIDAK bergantung
+     pada window.load atau DOMContentLoaded
+     ════════════════════════════════════ -->
+<script>
+(function(){
+'use strict';
+
+/* ─── SPLASH ─── */
+var splash = document.getElementById('splash');
+var btn    = document.getElementById('btnMulai');
+var bar    = document.getElementById('sBar');
+var pct    = document.getElementById('sPct');
+var st     = document.getElementById('sSt');
+var msgs   = ['Menggambar sumbu koordinat…','Memuat fungsi-fungsi dasar…','Menyiapkan panel translasi…','Lab siap digunakan! ✅'];
+var v=0, idx=0;
+
+function runBar(){
+  v = Math.min(100, v + 100/120);
+  var vi = Math.floor(v);
+  bar.style.width = vi + '%';
+  pct.textContent = vi + '%';
+  var ni = vi<25?0 : vi<55?1 : vi<85?2 : 3;
+  if(ni !== idx){ idx = ni; st.textContent = msgs[idx]; }
+  if(v < 100){ requestAnimationFrame(runBar); }
+  else {
+    btn.style.display = 'block';
+    btn.style.animation = 'popIn .4s ease';
+  }
+}
+// mulai bar setelah render frame pertama
+requestAnimationFrame(function(){ requestAnimationFrame(runBar); });
+
+// tombol tutup splash
+btn.addEventListener('click', function(){
+  splash.style.transition = 'opacity 0.6s';
+  splash.style.opacity = '0';
+  setTimeout(function(){ splash.style.display = 'none'; }, 650);
+});
+
+/* ─── CSS animasi popIn ─── */
+var style = document.createElement('style');
+style.textContent = '@keyframes popIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}';
+document.head.appendChild(style);
+
+/* ─── NAVIGASI ─── */
+document.getElementById('menuToggle').addEventListener('click', function(){
+  document.getElementById('mainNav').classList.toggle('open');
+});
+document.addEventListener('pointerdown', function(e){
+  if(!e.target.closest('nav') && !e.target.closest('#menuToggle'))
+    document.getElementById('mainNav').classList.remove('open');
+}, {passive:true});
+
+var kuisRendered = false;
+document.querySelectorAll('.nb').forEach(function(b){
+  b.addEventListener('click', function(){
+    var pg = b.getAttribute('data-page');
+    document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+    document.querySelectorAll('.nb').forEach(function(x){ x.classList.remove('active'); });
+    document.getElementById('page-'+pg).classList.add('active');
+    b.classList.add('active');
+    document.getElementById('mainNav').classList.remove('open');
+    if(pg==='simulasi'){ setTimeout(function(){ resizeCv(); draw(); }, 50); }
+    if(pg==='kuis' && !kuisRendered){ renderKuis(); kuisRendered=true; }
+  });
+});
+
+/* ─── PERSIAPAN CHECKLIST ─── */
+window.togglePrep = function(el){
+  el.classList.toggle('checked');
+  var done = document.querySelectorAll('.prep-item.checked').length;
+  document.getElementById('prepCnt').textContent = done + ' / 5';
+  document.getElementById('prepBar').style.width = (done/5*100) + '%';
+};
+
+/* ─── PROSEDUR DATA ─── */
+var proc1=[
+  {i:'⚙️', t:'Buka tab <strong>Simulasi</strong> dan pilih fungsi <strong>f(x) = x²</strong>.'},
+  {i:'🎚️', t:'Pastikan slider <strong>b = 0</strong> (tidak ada translasi vertikal).'},
+  {i:'➡️', t:'Geser slider <strong>a</strong> ke nilai positif (misal a = 3). Amati grafik.'},
+  {i:'⬅️', t:'Geser slider <strong>a</strong> ke nilai negatif (misal a = −3). Amati perbedaannya.'},
+  {i:'📝', t:'Catat perubahan posisi dan tulis persamaan fungsi hasil.'},
+  {i:'🔁', t:'Ulangi dengan fungsi sin(x) dan |x|.'},
+];
+var proc2=[
+  {i:'⚙️', t:'Kembali ke Simulasi, pilih f(x) = x².'},
+  {i:'🎚️', t:'Pastikan slider <strong>a = 0</strong> (tidak ada translasi horizontal).'},
+  {i:'⬆️', t:'Geser slider <strong>b</strong> ke nilai positif (misal b = 3). Amati grafik naik.'},
+  {i:'⬇️', t:'Geser slider <strong>b</strong> ke nilai negatif (misal b = −3). Amati grafik turun.'},
+  {i:'📝', t:'Catat perubahan posisi dan tulis persamaan fungsi hasil.'},
+];
+var proc3=[
+  {i:'⚙️', t:'Pilih fungsi f(x) = x² di Simulasi.'},
+  {i:'🎚️', t:'Atur slider <strong>a = 2</strong> dan <strong>b = 3</strong> sekaligus.'},
+  {i:'👁️', t:'Amati grafik bergerak secara <strong>diagonal</strong>.'},
+  {i:'📝', t:'Catat posisi baru titik puncak (vertex) grafik kuadrat.'},
+  {i:'🧮', t:'Verifikasi: titik puncak (0,0) harus berpindah ke (a, b) = (2, 3).'},
+  {i:'🔁', t:'Coba juga T(−2, −1) dan catat hasilnya.'},
+];
+var proc4=[
+  {i:'1️⃣', t:'Pilih <strong>Jenis Fungsi</strong> dari dropdown di Panel Kontrol.'},
+  {i:'2️⃣', t:'Atur nilai <strong>a</strong> dengan slider horizontal (kiri–kanan).'},
+  {i:'3️⃣', t:'Atur nilai <strong>b</strong> dengan slider vertikal (atas–bawah).'},
+  {i:'4️⃣', t:'Amati perubahan grafik secara real-time di bidang koordinat.'},
+  {i:'5️⃣', t:'Perhatikan <strong>Rumus Aktif</strong> yang ditampilkan di panel kiri.'},
+  {i:'6️⃣', t:'Klik <strong>Catat Pengamatan</strong> untuk menyimpan data ke lembar kerja.'},
+  {i:'7️⃣', t:'Klik <strong>Unduh PDF</strong> untuk menyimpan lembar kerja.'},
+];
+function buildSteps(data, id){
+  var el = document.getElementById(id);
+  el.innerHTML = data.map(function(s,i){
+    return '<div class="step"><div class="snum">'+(i+1)+'</div><p>'+s.i+' '+s.t+'</p></div>';
+  }).join('');
+}
+buildSteps(proc1,'ps1'); buildSteps(proc2,'ps2');
+buildSteps(proc3,'ps3'); buildSteps(proc4,'ps4');
+
+/* ─── DISKUSI AREA ─── */
+var dqs = [
+  'Apa yang terjadi pada grafik f(x) = x² jika a = 3 dan b = 0? Jelaskan!',
+  'Mengapa translasi f(x − 2) menggeser grafik ke kanan, bukan kiri?',
+  'Jika f(x) = sin(x), tentukan persamaan grafik hasil T(\u03c0/2, 1)!',
+  'Apakah bentuk grafik berubah setelah translasi? Mengapa?',
+  'Bagaimana cara menentukan arah pergeseran dari g(x) = f(x+4) \u2212 3?',
+  'Sebutkan contoh aplikasi translasi fungsi dalam kehidupan nyata!',
+];
+var dqData = {};
+window.saveDQ = function(n,v){ dqData[n]=v; };
+window.clearDQ = function(){
+  dqData = {};
+  document.querySelectorAll('.da').forEach(function(el){ el.value=''; });
+};
+var dqArea = document.getElementById('dqArea');
+dqs.forEach(function(q,i){
+  var d = document.createElement('div');
+  d.className = 'card';
+  d.style.marginBottom = '0';
+  d.style.display = 'flex';
+  d.style.flexDirection = 'column';
+  d.innerHTML = '<div class="ch" style="margin-bottom:3px;"><div class="ci b" style="font-family:var(--fm);font-size:10px;font-weight:700;min-width:26px;">'+(i+1)+'</div><div class="ct" style="font-size:clamp(11px,1.3vw,13px);">'+q+'</div></div><textarea class="da" placeholder="Tulis jawabanmu\u2026" style="flex:1;resize:none;margin-top:0;min-height:52px;"></textarea>';
+  d.querySelector('textarea').addEventListener('input', (function(n){ return function(){ saveDQ(n, this.value); }; })(i+1));
+  dqArea.appendChild(d);
+});
+
+/* ─── SIMULASI ─── */
+var cv  = document.getElementById('cv');
+var ctx = cv.getContext('2d');
+var wsRows = [];
+
+var FNS = {
+  lin:  { lbl:'x',      fn:function(x){ return x; } },
+  quad: { lbl:'x\u00b2',     fn:function(x){ return x*x; } },
+  sin:  { lbl:'sin(x)', fn:function(x){ return Math.sin(x)*2; } },
+  abs:  { lbl:'|x|',    fn:function(x){ return Math.abs(x); } },
+  sqrt: { lbl:'\u221ax',     fn:function(x){ return x>=0?Math.sqrt(x):NaN; } },
+  inv:  { lbl:'1/x',    fn:function(x){ return x!==0?1/x:NaN; } },
+  cos:  { lbl:'cos(x)', fn:function(x){ return Math.cos(x)*2; } },
+};
+var CLRS = { lin:'#059669', quad:'#3b5fe0', sin:'#0ea5a0', abs:'#7c3aed', sqrt:'#f97316', inv:'#dc2626', cos:'#d97706' };
+
+function getA(){ return parseFloat(document.getElementById('sA').value); }
+function getB(){ return parseFloat(document.getElementById('sB').value); }
+function getFT(){ return document.getElementById('selF').value; }
+
+function fmtFormula(ft, a, b){
+  var inner = a===0 ? 'x' : (a<0 ? 'x+'+Math.abs(a) : 'x\u2212'+a);
+  var base;
+  if(ft==='lin')  base = inner;
+  else if(ft==='quad') base='('+inner+')\u00b2';
+  else if(ft==='sin') base='sin('+inner+')';
+  else if(ft==='abs') base='|'+inner+'|';
+  else if(ft==='sqrt') base='\u221a('+inner+')';
+  else if(ft==='inv') base='1/('+inner+')';
+  else base='cos('+inner+')';
+  if(b===0) return 'g(x) = '+base;
+  return 'g(x) = '+base+' '+(b>0?'+':'\u2212')+' '+Math.abs(b);
+}
+
+function updateSim(){
+  var a=getA(), b=getB(), ft=getFT();
+  document.getElementById('vA').textContent = a;
+  document.getElementById('vB').textContent = b;
+  document.getElementById('hA').textContent = a;
+  document.getElementById('hB').textContent = b;
+  document.getElementById('hFn').textContent = FNS[ft].lbl;
+  var fs = fmtFormula(ft,a,b);
+  document.getElementById('hFormula').textContent = fs;
+  document.getElementById('fDisp').innerHTML = 'f(x) = '+FNS[ft].lbl+'<br>'+fs;
+  var tip;
+  if(a===0&&b===0) tip='Slider di posisi nol \u2014 grafik sama dengan fungsi asal.';
+  else if(a!==0&&b===0) tip='Translasi horizontal: grafik '+(a>0?'bergeser ke kanan':'bergeser ke kiri')+' sejauh '+Math.abs(a)+' satuan.';
+  else if(a===0&&b!==0) tip='Translasi vertikal: grafik '+(b>0?'bergeser ke atas':'bergeser ke bawah')+' sejauh '+Math.abs(b)+' satuan.';
+  else tip='Translasi gabungan T('+a+', '+b+'): grafik bergeser '+(a>0?'kanan':'kiri')+' '+Math.abs(a)+' dan '+(b>0?'atas':'bawah')+' '+Math.abs(b)+' satuan.';
+  document.getElementById('tipTxt').textContent = tip;
+  draw();
+}
+
+function resizeCv(){
+  cv.width  = cv.offsetWidth  || 400;
+  cv.height = cv.offsetHeight || 300;
+}
+
+function rrect(cx, x, y, w, h, r){
+  if(cx.roundRect){ cx.beginPath(); cx.roundRect(x,y,w,h,r); return; }
+  cx.beginPath(); cx.moveTo(x+r,y); cx.lineTo(x+w-r,y); cx.arcTo(x+w,y,x+w,y+r,r);
+  cx.lineTo(x+w,y+h-r); cx.arcTo(x+w,y+h,x+w-r,y+h,r);
+  cx.lineTo(x+r,y+h); cx.arcTo(x,y+h,x,y+h-r,r);
+  cx.lineTo(x,y+r); cx.arcTo(x,y,x+r,y,r); cx.closePath();
+}
+
+function drawFn(fn, a, b, W, H, cx, cy, sc, color, lw, dash){
+  ctx.save();
+  ctx.strokeStyle = color; ctx.lineWidth = lw;
+  if(dash) ctx.setLineDash(dash); else ctx.setLineDash([]);
+  ctx.lineJoin='round'; ctx.lineCap='round';
+  var started=false;
+  ctx.beginPath();
+  for(var px=0; px<=W; px++){
+    var wx = (px-cx)/sc;
+    var wy = fn(wx-a);
+    if(isNaN(wy)||!isFinite(wy)){ started=false; continue; }
+    var py = cy-(wy+b)*sc;
+    if(py<-80||py>H+80){ started=false; continue; }
+    if(!started){ ctx.moveTo(px,py); started=true; } else ctx.lineTo(px,py);
+  }
+  ctx.stroke();
+  // dot at translated origin
+  if(!dash){
+    var wy0 = fn(0);
+    if(!isNaN(wy0)&&isFinite(wy0)){
+      var px0 = cx+a*sc, py0 = cy-(wy0+b)*sc;
+      if(py0>-10&&py0<H+10){
+        ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(px0,py0,5,0,6.283); ctx.fill();
+        ctx.strokeStyle=color; ctx.lineWidth=2; ctx.setLineDash([]);
+        ctx.beginPath(); ctx.arc(px0,py0,5,0,6.283); ctx.stroke();
+      }
+    }
+  }
+  ctx.restore();
+}
+
+function draw(){
+  resizeCv();
+  var W=cv.width, H=cv.height;
+  var cxv=W/2, cyv=H/2, sc=Math.min(W,H)/12;
+  ctx.clearRect(0,0,W,H);
+  // bg
+  var bg=ctx.createLinearGradient(0,0,W,H);
+  bg.addColorStop(0,'#f8faff'); bg.addColorStop(1,'#f0f4ff');
+  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+  // grid
+  ctx.save(); ctx.strokeStyle='rgba(100,130,220,.1)'; ctx.lineWidth=0.8;
+  for(var x=cxv%sc; x<=W; x+=sc){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+  for(var y=cyv%sc; y<=H; y+=sc){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+  ctx.restore();
+  // axes
+  ctx.save(); ctx.strokeStyle='rgba(59,95,224,.5)'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(0,cyv); ctx.lineTo(W,cyv); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cxv,0); ctx.lineTo(cxv,H); ctx.stroke();
+  ctx.fillStyle='rgba(59,95,224,.5)';
+  ctx.beginPath(); ctx.moveTo(W-7,cyv-4); ctx.lineTo(W,cyv); ctx.lineTo(W-7,cyv+4); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(cxv-4,7); ctx.lineTo(cxv,0); ctx.lineTo(cxv+4,7); ctx.fill();
+  ctx.restore();
+  // axis labels
+  ctx.save(); ctx.fillStyle='rgba(59,95,224,.55)'; ctx.font='bold 11px '+getComputedStyle(document.body).getPropertyValue('--fm');
+  ctx.textAlign='left'; ctx.textBaseline='top'; ctx.fillText('x',W-14,cyv+5);
+  ctx.textAlign='right'; ctx.textBaseline='top'; ctx.fillText('y',cxv-5,5);
+  ctx.font='9px Courier New,monospace'; ctx.fillStyle='rgba(100,116,139,.7)'; ctx.textAlign='center';
+  for(var i=-6;i<=6;i++){
+    if(i===0) continue;
+    var sx=cxv+i*sc; if(sx>12&&sx<W-12){ ctx.fillText(i,sx,cyv+3); }
+    var sy=cyv-i*sc; if(sy>10&&sy<H-10){ ctx.textAlign='right'; ctx.fillText(i,cxv-3,sy-5); ctx.textAlign='center'; }
+  }
+  ctx.restore();
+  var ft=getFT(), a=getA(), b=getB(), fn=FNS[ft].fn, color=CLRS[ft];
+  drawFn(fn,0,0,W,H,cxv,cyv,sc,'rgba(150,160,180,.5)',1.5,[5,4]);
+  drawFn(fn,a,b,W,H,cxv,cyv,sc,color,2.5,null);
+  // legend
+  ctx.save();
+  ctx.fillStyle='rgba(255,255,255,.92)'; rrect(ctx,10,10,210,46,8); ctx.fill();
+  ctx.strokeStyle='rgba(200,210,240,.8)'; ctx.lineWidth=1; rrect(ctx,10,10,210,46,8); ctx.stroke();
+  ctx.strokeStyle='rgba(150,160,180,.6)'; ctx.lineWidth=1.5; ctx.setLineDash([4,3]);
+  ctx.beginPath(); ctx.moveTo(18,27); ctx.lineTo(40,27); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='rgba(100,116,139,.8)'; ctx.font='10px '+getComputedStyle(document.body).getPropertyValue('--fn');
+  ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillText('f(x) = '+FNS[ft].lbl, 44, 27);
+  ctx.strokeStyle=color; ctx.lineWidth=2.5;
+  ctx.beginPath(); ctx.moveTo(18,44); ctx.lineTo(40,44); ctx.stroke();
+  ctx.fillStyle=color; ctx.fillText(fmtFormula(ft,a,b), 44, 44);
+  ctx.restore();
+}
+
+// event listeners slider & select
+document.getElementById('selF').addEventListener('change', updateSim);
+document.getElementById('sA').addEventListener('input', updateSim);
+document.getElementById('sB').addEventListener('input', updateSim);
+
+window.addRow = function(){
+  var a=getA(), b=getB(), ft=getFT();
+  var fs=fmtFormula(ft,a,b);
+  var arah='Tidak bergeser';
+  if(a!==0&&b===0) arah=a>0?'\u2192 Kanan '+a:'\u2190 Kiri '+Math.abs(a);
+  else if(a===0&&b!==0) arah=b>0?'\u2191 Atas '+b:'\u2193 Bawah '+Math.abs(b);
+  else if(a!==0||b!==0) arah='Diagonal T('+a+','+b+')';
+  wsRows.push({fn:FNS[ft].lbl, a:a, b:b, formula:fs, arah:arah});
+  document.getElementById('wsBody').innerHTML = wsRows.map(function(r,i){
+    return '<tr><td>'+(i+1)+'</td><td style="font-family:var(--fm)">f(x)='+r.fn+'</td><td style="font-family:var(--fm)">'+r.a+'</td><td style="font-family:var(--fm)">'+r.b+'</td><td style="font-family:var(--fm)">'+r.formula+'</td><td>'+r.arah+'</td></tr>';
+  }).join('');
+};
+
+window.resetSlider = function(){
+  document.getElementById('sA').value=0;
+  document.getElementById('sB').value=0;
+  updateSim();
+};
+
+/* ─── KUIS ─── */
+var quizData=[
+  {q:'f(x) = x². Setelah T(3, 0), persamaan grafik menjadi…',opts:['g(x) = (x+3)²','g(x) = (x\u22123)²','g(x) = x² + 3','g(x) = x² \u2212 3'],ans:1,exp:'T(3,0) berarti a=3, sehingga g(x) = f(x\u22123) = (x\u22123)².'},
+  {q:'Translasi f(x) = |x| sebesar T(0, \u22122) menghasilkan…',opts:['g(x) = |x+2|','g(x) = |x\u22122|','g(x) = |x| + 2','g(x) = |x| \u2212 2'],ans:3,exp:'T(0,\u22122) berarti b=\u22122, sehingga g(x) = |x| \u2212 2.'},
+  {q:'Grafik f(x) = sin(x) digeser 3 satuan ke kiri. Persamaannya…',opts:['g(x) = sin(x\u22123)','g(x) = sin(x+3)','g(x) = sin(x) + 3','g(x) = sin(x) \u2212 3'],ans:1,exp:'Geser kiri: a = \u22123, sehingga g(x) = sin(x\u2212(\u22123)) = sin(x+3).'},
+  {q:'Titik (2, 5) ditranslasikan dengan T(\u22121, 4). Titik bayangannya…',opts:['(3, 9)','(1, 9)','(1, 1)','(3, 1)'],ans:1,exp:'T(a,b): (x+a, y+b) = (2+(\u22121), 5+4) = (1, 9).'},
+  {q:'g(x) = (x\u22122)² + 1. Translasi yang dilakukan adalah…',opts:['T(\u22122, 1)','T(2, \u22121)','T(2, 1)','T(\u22122, \u22121)'],ans:2,exp:'Dari f(x\u22122)+1, kita dapatkan a=2 dan b=1, sehingga T(2, 1).'},
+  {q:'f(x) = \u221ax digeser 4 ke kanan dan 2 ke atas. Hasilnya…',opts:['g(x) = \u221a(x+4) + 2','g(x) = \u221a(x\u22124) + 2','g(x) = \u221a(x\u22124) \u2212 2','g(x) = \u221a(x+4) \u2212 2'],ans:1,exp:'Geser kanan 4: a=4. Geser atas 2: b=2. g(x) = \u221a(x\u22124) + 2.'},
+  {q:'Apakah bentuk grafik berubah setelah translasi?',opts:['Ya, berubah horizontal','Ya, berubah vertikal','Tidak, hanya posisinya','Ya, ukurannya berubah'],ans:2,exp:'Translasi hanya menggeser posisi grafik, bentuk dan ukurannya tetap sama.'},
+  {q:'g(x) = cos(x+\u03c0) \u2212 3 merupakan hasil translasi f(x)=cos(x) dengan…',opts:['T(\u03c0, 3)','T(\u2212\u03c0, \u22123)','T(\u03c0, \u22123)','T(\u2212\u03c0, 3)'],ans:1,exp:'cos(x+\u03c0) = cos(x\u2212(\u2212\u03c0)), jadi a=\u2212\u03c0. Lalu \u22123 berarti b=\u22123. Jadi T(\u2212\u03c0, \u22123).'},
+];
+var qAns={}, qScore=0;
+
+function renderKuis(){
+  var box=document.getElementById('quizBox');
+  box.innerHTML = quizData.map(function(q,i){
+    var opts = q.opts.map(function(o,j){
+      return '<button class="qopt" onclick="ansQ('+i+','+j+',this)">'+String.fromCharCode(65+j)+'. '+o+'</button>';
+    }).join('');
+    return '<div class="card" style="margin-bottom:0"><div class="ch" style="margin-bottom:6px"><div class="ci b" style="font-family:var(--fm);font-size:10px;font-weight:700;min-width:26px">'+(i+1)+'</div><div class="ct" style="font-size:clamp(11px,1.3vw,13px)">'+q.q+'</div></div><div>'+opts+'</div><div id="qfb'+i+'" class="qfb"></div></div>';
+  }).join('');
+}
+
+window.ansQ = function(qi, oi, btn){
+  if(qAns[qi]!==undefined) return;
+  qAns[qi]=oi;
+  var q=quizData[qi];
+  btn.closest('.card').querySelectorAll('.qopt').forEach(function(b,j){
+    if(j===q.ans) b.classList.add('ok');
+    else if(j===oi) b.classList.add('err');
+    else b.classList.add('dim');
+  });
+  var ok=oi===q.ans;
+  if(ok) qScore++;
+  var fb=document.getElementById('qfb'+qi);
+  fb.className='qfb '+(ok?'ok':'err');
+  fb.style.display='block';
+  fb.innerHTML=(ok?'✅ Benar! ':'❌ Kurang tepat. ')+q.exp;
+  document.getElementById('qScore').textContent=qScore;
+};
+
+window.resetKuis = function(){
+  qAns={}; qScore=0;
+  document.getElementById('qScore').textContent='0';
+  kuisRendered=false;
+  document.getElementById('quizBox').innerHTML='';
+  renderKuis(); kuisRendered=true;
+};
+
+/* ─── HELPER: unduh HTML sebagai file ─── */
+function downloadHTML(filename, html){
+  var blob = new Blob([html], {type: 'text/html;charset=utf-8'});
+  var url  = URL.createObjectURL(blob);
+  var a    = document.createElement('a');
+  a.href     = url;
+  a.download = filename;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }, 300);
+}
+
+/* ─── PDF SIMULASI ─── */
+window.dlPDF = function(){
+  if(!wsRows.length){ alert('Belum ada data. Gunakan tombol "Catat Pengamatan" di Simulasi terlebih dahulu.'); return; }
+  var tgl=new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'});
+  var namaFile = 'LK_Translasi_Fungsi_'+new Date().toISOString().slice(0,10)+'.html';
+  var rows=wsRows.map(function(r,i){
+    return '<tr><td style="text-align:center">'+(i+1)+'</td><td style="font-family:monospace">f(x)='+r.fn+'</td><td style="text-align:center;font-family:monospace">'+r.a+'</td><td style="text-align:center;font-family:monospace">'+r.b+'</td><td style="font-family:monospace">'+r.formula+'</td><td>'+r.arah+'</td></tr>';
+  }).join('');
+  var html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Lembar Kerja Translasi Fungsi</title>'
+    + '<style>'
+    + '@page{size:A4 landscape;margin:18mm 20mm;}'
+    + 'body{font-family:Arial,sans-serif;color:#1a2340;margin:0}'
+    + 'h1{font-size:17px;color:#1e3ab8;margin-bottom:2px}'
+    + '.sub{font-size:11px;color:#64748b;margin-bottom:14px}'
+    + 'table{width:100%;border-collapse:collapse;font-size:12px}'
+    + 'th{background:#eff3ff;color:#1e3ab8;padding:8px 10px;border:1px solid #b8c8f5;text-align:left;font-size:10px;text-transform:uppercase}'
+    + 'td{padding:7px 10px;border:1px solid #e2e8f0;color:#334155}'
+    + 'tr:nth-child(even) td{background:#f7f9ff}'
+    + '.ft{margin-top:16px;font-size:10px;color:#94a3b8;border-top:1px solid #e2e8f0;padding-top:8px;display:flex;justify-content:space-between}'
+    + '.badge{display:inline-block;background:#eff3ff;border:1px solid #b8c8f5;border-radius:4px;padding:2px 9px;font-size:10px;color:#1e3ab8;margin-bottom:10px}'
+    + '.noprint{margin-top:18px;text-align:center}'
+    + '.noprint button{background:#1e3ab8;color:#fff;border:none;border-radius:8px;padding:10px 28px;font-size:13px;font-weight:700;cursor:pointer}'
+    + '@media print{.noprint{display:none}}'
+    + '</style></head><body>'
+    + '<div class="badge">&#128208; Lab Maya Matematika &#8212; Translasi Fungsi &middot; Kelas XII SMA &middot; Fase F</div>'
+    + '<h1>&#128202; Lembar Kerja Pengamatan Translasi Fungsi</h1>'
+    + '<div class="sub">Tanggal cetak: '+tgl+'</div>'
+    + '<table><thead><tr><th>#</th><th>Fungsi Asal</th><th>a</th><th>b</th><th>Fungsi Hasil</th><th>Arah Pergeseran</th></tr></thead>'
+    + '<tbody>'+rows+'</tbody></table>'
+    + '<div class="ft"><span>Lab Maya Matematika &#8212; Translasi Fungsi</span><span>Nama: _________________________ &nbsp;&nbsp; Kelas: _____________</span></div>'
+    + '<div class="noprint"><button onclick="window.print()">&#128438; Cetak / Simpan sebagai PDF</button></div>'
+    + '</body></html>';
+  downloadHTML(namaFile, html);
+};
+
+/* ─── PDF DISKUSI ─── */
+window.dlDiskusi = function(){
+  var tgl = new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'});
+  var namaFile = 'Diskusi_Translasi_Fungsi_'+new Date().toISOString().slice(0,10)+'.html';
+
+  /* Baca jawaban LANGSUNG dari textarea DOM agar tidak ada yang terlewat */
+  var textareas = document.querySelectorAll('#dqArea textarea');
+  var jawabanAnalisis = [];
+  textareas.forEach(function(ta, i){ jawabanAnalisis[i] = ta.value || ''; });
+  var jawabanKesimpulan = document.querySelectorAll('.da')[textareas.length]     ? document.querySelectorAll('.da')[textareas.length].value     : (dqData[7]||'');
+  var jawabanRefleksi  = document.querySelectorAll('.da')[textareas.length + 1]  ? document.querySelectorAll('.da')[textareas.length + 1].value  : (dqData[8]||'');
+
+  function ansBox(isi){
+    var txt = isi.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+    if(!txt.trim()) txt = '<span style="color:#94a3b8;font-style:italic">(belum diisi)</span>';
+    return '<div style="border:1px solid #e2e8f0;border-radius:5px;padding:8px 10px;min-height:52px;font-size:12px;color:#334155;background:#f7f9ff;line-height:1.65">'+txt+'</div>';
+  }
+
+  var aHTML = dqs.map(function(q,i){
+    return '<div style="margin-bottom:14px">'
+      + '<div style="font-size:11px;font-weight:700;color:#1e3ab8;margin-bottom:5px">'+(i+1)+'. '+q+'</div>'
+      + ansBox(jawabanAnalisis[i]||'')
+      + '</div>';
+  }).join('');
+
+  /* Skor kuis */
+  var skorKuis = Object.keys(qAns).length > 0
+    ? (qScore + ' / ' + Object.keys(qAns).length + ' soal dijawab')
+    : 'Belum mengerjakan kuis';
+
+  /* Data lembar kerja simulasi */
+  var lkRows = wsRows.length > 0
+    ? '<table style="width:100%;border-collapse:collapse;font-size:11px;margin-top:6px">'
+      + '<thead><tr>'
+      + '<th style="background:#eff3ff;color:#1e3ab8;padding:6px 8px;border:1px solid #b8c8f5;font-size:9px;text-transform:uppercase">#</th>'
+      + '<th style="background:#eff3ff;color:#1e3ab8;padding:6px 8px;border:1px solid #b8c8f5;font-size:9px;text-transform:uppercase">Fungsi Asal</th>'
+      + '<th style="background:#eff3ff;color:#1e3ab8;padding:6px 8px;border:1px solid #b8c8f5;font-size:9px;text-transform:uppercase">a</th>'
+      + '<th style="background:#eff3ff;color:#1e3ab8;padding:6px 8px;border:1px solid #b8c8f5;font-size:9px;text-transform:uppercase">b</th>'
+      + '<th style="background:#eff3ff;color:#1e3ab8;padding:6px 8px;border:1px solid #b8c8f5;font-size:9px;text-transform:uppercase">Fungsi Hasil</th>'
+      + '<th style="background:#eff3ff;color:#1e3ab8;padding:6px 8px;border:1px solid #b8c8f5;font-size:9px;text-transform:uppercase">Arah</th>'
+      + '</tr></thead><tbody>'
+      + wsRows.map(function(r,i){
+          return '<tr><td style="padding:5px 8px;border:1px solid #e2e8f0;text-align:center">'+(i+1)+'</td>'
+            + '<td style="padding:5px 8px;border:1px solid #e2e8f0;font-family:monospace">f(x)='+r.fn+'</td>'
+            + '<td style="padding:5px 8px;border:1px solid #e2e8f0;text-align:center;font-family:monospace">'+r.a+'</td>'
+            + '<td style="padding:5px 8px;border:1px solid #e2e8f0;text-align:center;font-family:monospace">'+r.b+'</td>'
+            + '<td style="padding:5px 8px;border:1px solid #e2e8f0;font-family:monospace">'+r.formula+'</td>'
+            + '<td style="padding:5px 8px;border:1px solid #e2e8f0">'+r.arah+'</td></tr>';
+        }).join('')
+      + '</tbody></table>'
+    : '<div style="color:#94a3b8;font-style:italic;font-size:12px">Tidak ada data pengamatan simulasi.</div>';
+
+  var html = '<!DOCTYPE html><html><head><meta charset="UTF-8">'
+    + '<title>Hasil Lab Maya &#8212; Translasi Fungsi</title>'
+    + '<style>'
+    + '@page{size:A4 portrait;margin:15mm 18mm}'
+    + 'body{font-family:Arial,sans-serif;color:#1a2340;margin:0;font-size:12px}'
+    + 'h1{font-size:17px;color:#1e3ab8;margin-bottom:2px}'
+    + '.sub{font-size:10px;color:#64748b;margin-bottom:10px}'
+    + '.sec{font-size:9px;font-weight:700;color:#3b5fe0;letter-spacing:.12em;text-transform:uppercase;margin:14px 0 6px;border-bottom:1.5px solid #b8c8f5;padding-bottom:3px}'
+    + '.badge{display:inline-block;background:#eff3ff;border:1px solid #b8c8f5;border-radius:4px;padding:2px 9px;font-size:10px;color:#1e3ab8;margin-bottom:8px}'
+    + '.idr{display:flex;gap:28px;margin-bottom:12px;font-size:11px;color:#475569}'
+    + '.idr span{border-bottom:1px solid #94a3b8;min-width:130px;display:inline-block}'
+    + '.meta{display:flex;gap:20px;margin-bottom:10px;flex-wrap:wrap}'
+    + '.meta-box{background:#f7f9ff;border:1px solid #dde4f7;border-radius:6px;padding:6px 10px;font-size:11px}'
+    + '.meta-box strong{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;margin-bottom:2px}'
+    + '.ft{margin-top:16px;font-size:9.5px;color:#94a3b8;border-top:1px solid #e2e8f0;padding-top:8px;display:flex;justify-content:space-between}'
+    + '.noprint{margin-top:20px;text-align:center}'
+    + '.noprint button{background:#1e3ab8;color:#fff;border:none;border-radius:8px;padding:10px 28px;font-size:13px;font-weight:700;cursor:pointer}'
+    + '@media print{.noprint{display:none}}'
+    + '</style></head><body>'
+    + '<div class="badge">&#128208; Lab Maya Matematika &#8212; Translasi Fungsi &middot; Kelas XII SMA &middot; Fase F</div>'
+    + '<h1>&#128172; Hasil Kerja Siswa &#8212; Translasi Fungsi</h1>'
+    + '<div class="sub">Tanggal cetak: '+tgl+'</div>'
+    + '<div class="idr"><div>Nama:&nbsp;<span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div><div>Kelas:&nbsp;<span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div><div>Tanggal:&nbsp;<span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></div></div>'
+    + '<div class="meta">'
+    + '<div class="meta-box"><strong>Skor Kuis</strong>'+skorKuis+'</div>'
+    + '<div class="meta-box"><strong>Pengamatan Simulasi</strong>'+(wsRows.length > 0 ? wsRows.length+' percobaan dicatat' : 'Tidak ada data')+'</div>'
+    + '</div>'
+    + '<div class="sec">A. Data Pengamatan Simulasi</div>'
+    + lkRows
+    + '<div class="sec">B. Pertanyaan Analisis</div>'
+    + aHTML
+    + '<div class="sec">C. Kesimpulan</div>'
+    + '<div style="border:1px solid #e2e8f0;border-radius:5px;padding:8px 10px;min-height:58px;font-size:12px;color:#334155;background:#f7f9ff;line-height:1.65;margin-bottom:12px">'
+    + (function(){ var t=jawabanKesimpulan.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>'); return t.trim()?t:'<span style="color:#94a3b8;font-style:italic">(belum diisi)</span>'; })()
+    + '</div>'
+    + '<div class="sec">D. Refleksi Diri</div>'
+    + '<div style="border:1px solid #e2e8f0;border-radius:5px;padding:8px 10px;min-height:52px;font-size:12px;color:#334155;background:#f7f9ff;line-height:1.65;margin-bottom:12px">'
+    + (function(){ var t=jawabanRefleksi.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>'); return t.trim()?t:'<span style="color:#94a3b8;font-style:italic">(belum diisi)</span>'; })()
+    + '</div>'
+    + '<div class="ft"><span>Lab Maya Matematika &#8212; Translasi Fungsi</span><span>Paraf Guru: _____________________</span></div>'
+    + '<div class="noprint"><button onclick="window.print()">&#128438; Cetak / Simpan sebagai PDF</button></div>'
+    + '</body></html>';
+
+  downloadHTML(namaFile, html);
+};
+
+/* ─── INIT ─── */
+resizeCv(); updateSim();
+window.addEventListener('resize', function(){ resizeCv(); draw(); });
+
+})();// end IIFE
+</script>
+</body>
+</html>
